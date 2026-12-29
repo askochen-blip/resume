@@ -1,0 +1,79 @@
+/* 顏色集中在這裡：改一個地方，整頁都會跟著變 */
+:root {
+  --ink: #14251f;      /* 文字 */
+  --soft: #51625b;     /* 次要文字 */
+  --green: #006b45;    /* 主色：安全標誌的綠 */
+  --yellow: #f4c20d;   /* 重點色 */
+  --paper: #ffffff;
+  --mist: #eef3f0;
+  --line: #cfdad4;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 17px/1.8 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* 每一區左右留白、最寬 1040 */
+.top, main > section, footer { padding: 64px max(24px, calc((100% - 1040px) / 2)); }
+
+/* ① 開頭 */
+.top { overflow: hidden; background: var(--green); color: #fff; padding-top: 28px; padding-bottom: 72px; border-bottom: 10px solid var(--yellow); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 88px; }
+nav a { text-decoration: none; padding: 6px 0; }
+nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+h1 { font-size: clamp(56px, 12vw, 128px); line-height: 1.1; letter-spacing: .04em; font-weight: 800; }
+.lead { font-size: clamp(21px, 3vw, 30px); line-height: 1.5; margin-top: 24px; }
+.role { margin-top: 12px; }
+
+/* 照片：自動裁成直式，臉放在中間偏上最好看 */
+.photo { float: right; width: 260px; height: 320px; margin: -40px 0 24px 40px; object-fit: cover; object-position: center 25%; border: 6px solid #fff; }
+
+h2 { font-size: 30px; line-height: 1.3; margin-bottom: 28px; }
+h3 { font-size: 21px; line-height: 1.5; }
+
+/* ② 專長 */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.three article { border-top: 4px solid var(--green); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.fact { margin-top: auto; padding-top: 12px; color: var(--soft); }
+.fact b { font-size: 34px; line-height: 1.2; color: var(--green); margin-right: 4px; }
+
+/* ③ 經歷 */
+#path { background: var(--mist); }
+.path { list-style: none; padding: 0; }
+.path > li { display: grid; grid-template-columns: 150px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+.when { font-size: 21px; line-height: 1.5; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+.where { color: var(--soft); margin-bottom: 8px; }
+.path ul { padding-left: 1.2em; }
+
+/* ④ 學歷與證照 */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+dt { font-weight: 700; }
+dt small { font-weight: 400; }
+dd { color: var(--soft); margin-bottom: 18px; }
+
+/* ⑤ 正在學 */
+.now { border-top: 1px solid var(--line); }
+.now p { max-width: 38em; }
+
+/* ⑥ 聯絡 */
+footer { background: var(--ink); color: #fff; }
+footer h2 { margin-bottom: 12px; }
+.small { margin-top: 28px; font-size: 15px; color: #b9c8c1; }
+
+/* 手機：改成一欄 */
+@media (max-width: 760px) {
+  .top, main > section, footer { padding-top: 48px; padding-bottom: 48px; }
+  .top { padding-top: 20px; }
+  nav { margin-bottom: 56px; }
+  .photo { float: none; display: block; width: 160px; height: 200px; margin: 0 0 28px; }
+  .three, .two, .path > li { grid-template-columns: 1fr; }
+  .three { gap: 32px; }
+  .path > li { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
