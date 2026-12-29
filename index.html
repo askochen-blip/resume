@@ -9,26 +9,28 @@
 </head>
 <body>
 
-  <!-- ① 開頭：姓名和一句話介紹 -->
-  <header class="top">
-    <nav>
-      <a href="#work">專長</a>
-      <a href="#path">經歷</a>
-      <a href="#base">學歷與證照</a>
-      <a href="#contact">聯絡</a>
-    </nav>
-    <!-- 照片：把照片取名 photo.jpg，放在同一個資料夾就會出現；沒有放就不顯示 -->
-    <img class="photo" src="photo.jpg" alt="陳良旭的照片" onerror="this.remove()">
-    <h1>陳良旭</h1>
-    <p class="lead">陪受傷的勞工走過職災，也陪企業把人帶好。</p>
-    <p class="role">職災個案管理・人力資源顧問・企業訓練講師</p>
-  </header>
+  <!-- 選單：固定在最上面，按了換到那一頁 -->
+  <nav>
+    <a href="#home">首頁</a>
+    <a href="#path">經歷</a>
+    <a href="#base">學歷、證照與聯絡</a>
+  </nav>
 
-  <main>
+  <!-- 第 1 頁：①＋② 打開就看到重點 -->
+  <section id="home" class="page">
+    <!-- ① 開頭：姓名和一句話介紹 -->
+    <header class="top">
+      <div>
+        <h1>陳良旭</h1>
+        <p class="lead">陪受傷的勞工走過職災，也陪企業把人帶好。</p>
+        <p class="role">職災個案管理・人力資源顧問・企業訓練講師</p>
+      </div>
+      <!-- 照片：把照片取名 photo.jpg，放在同一個資料夾就會出現；沒有放就不顯示 -->
+      <img class="photo" src="photo.jpg" alt="陳良旭的照片" onerror="this.remove()">
+    </header>
+
     <!-- ② 專長：三件我做得到的事 -->
-    <section id="work">
-      <h2>專長</h2>
-      <div class="three">
+    <div class="three">
         <article>
           <h3>職災與勞動安全</h3>
           <p>職業災害個案管理、勞資協調，以及勞工權益宣導教育訓練。</p>
@@ -44,11 +46,12 @@
           <p>規畫與主持聯繫會報、個案研討，也在大專院校和企業授課。</p>
           <p class="fact"><b>40–100</b> 人規模</p>
         </article>
-      </div>
-    </section>
+    </div>
+  </section>
 
+  <!-- 第 2 頁 -->
     <!-- ③ 經歷：新的放上面。要新增一段，複製一組 <li> 到 </li> 再改字 -->
-    <section id="path">
+    <section id="path" class="page">
       <h2>經歷</h2>
       <ol class="path">
         <li>
@@ -113,8 +116,10 @@
       </ol>
     </section>
 
+  <!-- 第 3 頁：④＋⑤＋⑥ -->
+  <section id="base" class="page">
     <!-- ④ 學歷與證照 -->
-    <section id="base" class="two">
+    <div class="two">
       <div>
         <h2>學歷</h2>
         <dl>
@@ -126,7 +131,7 @@
       </div>
       <div>
         <h2>證照與訓練</h2>
-        <dl>
+        <dl class="cert">
           <dt>ISO 45003 職場心理安全課程結業</dt><dd>BSI　2026</dd>
           <dt>職業安全衛生乙級技術士</dt><dd>勞動部</dd>
           <dt>就業服務專業人員</dt><dd>勞動部勞動力發展署</dd>
@@ -134,14 +139,13 @@
           <dt>產業分析師</dt><dd>APIAA</dd>
         </dl>
       </div>
-    </section>
+    </div>
 
     <!-- ⑤ 正在學 -->
-    <section class="now">
+    <div class="now">
       <h2>正在學</h2>
       <p>人工智慧與機器學習實作訓練班：Python、資料分析與機器學習。這個網頁就是課程練習的作品。</p>
-    </section>
-  </main>
+    </div>
 
   <!-- ⑥ 聯絡：這裡是公開的，只放公開用的信箱，不要放手機和住址 -->
   <footer id="contact">
@@ -152,6 +156,7 @@
     -->
     <p class="small">© 2026 陳良旭</p>
   </footer>
+  </section>
 
 </body>
 </html>
